@@ -1,0 +1,1 @@
+Goal: study why event queues are important in concurrency, how we can use and specify them.
