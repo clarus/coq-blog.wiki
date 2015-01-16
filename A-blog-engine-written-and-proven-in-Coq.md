@@ -1,8 +1,15 @@
-This is a demo blog engine where an user can login (no passwords), add, edit or delete posts. The code is written mostly in Coq, compiled to OCaml and linked to the [CoHTTP](https://github.com/mirage/ocaml-cohttp) library to handle the HTTP protocol.
+I present ChickBlog ([sources](https://github.com/clarus/coq-chick-blog) on GitHub), a blog engine written and proven in [Coq](https://coq.inria.fr/).
+
+This is a demo blog engine where an user can login (no passwords), add, edit or delete posts. The code is written mostly in Coq, compiled to [OCaml](https://ocaml.org/) and linked to the [CoHTTP](https://github.com/mirage/ocaml-cohttp) library to handle the HTTP protocol.
 
 The aim of this project is to demonstrate that applications with I/Os can be written and specified more naturally using the (new) concept of [symbolic simulations in Coq](http://coq-blog.clarus.me/checking-concurrent-programs-with-symbolic-simulations.html).
 
 ## Run
+Get the sources:
+
+    git clone https://github.com/clarus/coq-chick-blog.git
+    cd coq-chick-blog/
+
 Add the Coq repositories with [OPAM](https://opam.ocaml.org/):
 
     opam repo add coq-stable https://github.com/coq/repo-stable.git
