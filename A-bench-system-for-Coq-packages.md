@@ -1,0 +1,1 @@
+[OPAM](http://opam.ocamlpro.com/) is the package manager for [Coq](https://coq.inria.fr/), providing as of today [28 stable](https://github.com/coq/repo-stable/tree/master/packages) and [346 unstable](https://github.com/coq/repo-unstable/tree/master/packages) packages.
