@@ -2,3 +2,7 @@
 
 * packages developers, to check that their programs are compiling with correct dependency constraints;
 * Coq developers, to monitor changes breaking code compatibility.
+
+## Related work
+* [OPAM Weather Service](http://ows.irill.org/)
+* [OPAM Bulk](http://www.recoil.org/~avsm/opam-bulk/)
