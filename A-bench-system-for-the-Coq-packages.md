@@ -35,7 +35,7 @@ This program generates the static HTML pages from the CSV database and is writte
     ruby make_html.rb ../database/clean html/clean
 
 ### [coq-bench.github.io](https://github.com/coq-bench/coq-bench.github.io)
-These are the static HTML pages of the bench website. [GitHub](https://github.com/) provides a nice and simple way to host web pages from a Git repository.
+These are the static HTML pages of the bench website. [GitHub](https://github.com/) provides us a nice and simple way to host web pages from a Git repository using [GitHub Pages](https://pages.github.com/).
 
 ## Strategies
 There are many possible strategies with respect to the installation order of the packages. The installation order is important because OPAM installs different dependencies in different contexts.
