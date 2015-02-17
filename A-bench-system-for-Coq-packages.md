@@ -46,12 +46,21 @@ We would like to optimize the installation order to reduce the total execution t
 * `B.1.0.0` depending on `A` (any versions)
 * `C.1.0.0` depending on `A.1.0.0` and `B`
 * `C.2.0.0` depending on `A.2.0.0` and `B`
-we must compile `B` twice (once with `A.1.0.0` and once with `A.2.0.0`) to test both `C.1.0.0` and `C.2.0.0`. 
+
+we must compile `B` twice (once with `A.1.0.0` and once with `A.2.0.0`) to test both `C.1.0.0` and `C.2.0.0`.
+
+We provide two strategies.
 
 ### Clean
+This is the simplest strategy. We install each package in a fresh environment. This is the most robust and reproducible strategy. But this is not really optimal for packages with big dependencies because they are always reinstalled from scratch.
+
 ### Tree
+This is a more complex strategy. We install as many packages as possible until all new packages are incompatible with the current environment. The main source of incompatibility is the fact that we cannot install two packages with the same name but different version numbers. Once we are blocked, we roll-back until new packages are installable.
+
+This strategy is more clever but also more fragile. We use the branch mechanism of Git on the `.opam` folder to switch efficiently between OPAM states. At the end of the process, we obtain a tree of all the Git branches used to explore the packages space.
 
 ## Related work
 The OPAM for OCaml community did some work to obtain a bench system too. There are:
 * [OPAM Weather Service](http://ows.irill.org/): do not install the packages, only check the dependency constraints
-* [OPAM Bulk](http://www.recoil.org/~avsm/opam-bulk/): a prototype of complete bench system
+* [OPAM Bulk](http://www.recoil.org/~avsm/opam-bulk/): a prototype of bench system
+* [OCamlot](https://github.com/ocamllabs/ocamlot): a bench system (abandoned)
