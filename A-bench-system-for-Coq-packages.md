@@ -27,7 +27,7 @@ The bench system is hosted on GitHub in the organization [coq-bench](https://git
 This program runs the benchmarks and is written in Ruby. The entry-point is [long_run.rb](https://github.com/coq-bench/run/blob/master/long_run.rb). For each bench a clean [Docker](https://www.docker.com/) image is generated from the parametrized [Dockerfile.erb](https://github.com/coq-bench/run/blob/master/Dockerfile.erb). Then OCaml, OPAM and Coq are installed, and each package is tested. The packages can be from the stable repository or both the stable and unstable repositories. The results are then saved into the database.
 
 ### [database](https://github.com/coq-bench/database)
-The database is in the [CSV](http://en.wikipedia.org/wiki/Comma-separated_values) format. There is one file per bench and one row per package. The first row gives a legend of the different columns.
+The database is in the [CSV](http://en.wikipedia.org/wiki/Comma-separated_values) format. There is one file per bench and one row per package. The first row gives a legend for each of the 31 columns.
 
 ### [make-html](https://github.com/coq-bench/make-html)
 This program generates the static HTML pages from the CSV database and is written in Ruby. For example, to generate the pages of the `clean` results:
@@ -42,5 +42,6 @@ These are the static HTML pages of the bench website. GitHub provides a nice and
 ### Tree
 
 ## Related work
-* [OPAM Weather Service](http://ows.irill.org/)
-* [OPAM Bulk](http://www.recoil.org/~avsm/opam-bulk/)
+The OPAM for OCaml community did some work to obtain a bench system too. There are:
+* [OPAM Weather Service](http://ows.irill.org/): do not install the packages, only check the dependency constraints
+* [OPAM Bulk](http://www.recoil.org/~avsm/opam-bulk/): a prototype of complete bench system
