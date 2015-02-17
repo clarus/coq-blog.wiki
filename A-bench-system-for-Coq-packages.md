@@ -14,6 +14,8 @@ We check:
 
 We record the duration of each operation and compute the installation size.
 
+Because your dependencies may evolve, it is good practice to regularly check the bench results for your packages. The *clean* strategy installs each package in a clean environment whereas the *tree* strategy installs as many packages as possible before to remove incompatible ones. In practice the *tree* strategy yields more errors because packages are tested in an environment polluted by many other packages.
+
 ## Related work
 * [OPAM Weather Service](http://ows.irill.org/)
 * [OPAM Bulk](http://www.recoil.org/~avsm/opam-bulk/)
