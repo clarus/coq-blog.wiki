@@ -14,7 +14,14 @@ We check:
 
 We record the duration of each operation and compute the installation size.
 
-Because your dependencies may evolve, it is good practice to regularly check the bench results for your packages. The `clean` strategy installs each package in a clean environment whereas the `tree` strategy installs as many packages as possible before to remove incompatible ones. In practice the `tree` strategy yields more errors because packages are tested in an environment polluted by many other packages.
+Because your dependencies may evolve, it is good practice to regularly check the bench results for your packages. The `clean` strategy installs each package in a clean environment whereas the `tree` strategy installs as many packages as possible before to remove incompatible ones. In practice, the `tree` strategy yields more errors because packages are tested in an environment polluted by many other packages.
+
+## Architecture
+The bench system is hosted on GitHub in the organization [coq-bench](https://github.com/coq-bench). There are four projects:
+* [run](https://github.com/coq-bench/run): run the benchmarks
+* [database](https://github.com/coq-bench/database): the backup of the benchmarks
+* [make-html](https://github.com/coq-bench/make-html): generate the web pages
+* [coq-bench.github.io](https://github.com/coq-bench/coq-bench.github.io): the website itself
 
 ## Related work
 * [OPAM Weather Service](http://ows.irill.org/)
