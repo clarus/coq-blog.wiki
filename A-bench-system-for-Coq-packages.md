@@ -24,9 +24,20 @@ The bench system is hosted on GitHub in the organization [coq-bench](https://git
 * [coq-bench.github.io](https://github.com/coq-bench/coq-bench.github.io): the website itself
 
 ### Run
+[coq-bench/run](https://github.com/coq-bench/run)
+
+This is the program which runs the benchmarks. It is written in Ruby. The entry-point is [long_run.rb](https://github.com/coq-bench/run/blob/master/long_run.rb). For each bench a clean [Docker](https://www.docker.com/) image is generated from the parametrized [Dockerfile.erb](https://github.com/coq-bench/run/blob/master/Dockerfile.erb). Then OCaml, OPAM and Coq are installed, and each package is tested. The packages can be from the stable repository or both the stable and unstable repositories. The results are then saved into the database.
+
 ### Database
+[coq-bench/database](https://github.com/coq-bench/database)
+
+The database is in the CSV standard format. There is one file per bench and one row per package. The first row gives a legend of the different columns.
+
 ### Make HTML
+[coq-bench/make-html](https://github.com/coq-bench/make-html)
+
 ### coq-bench.github.io
+[coq-bench/coq-bench.github.io](https://github.com/coq-bench/coq-bench.github.io)
 
 ## Strategies
 ### Clean
