@@ -38,6 +38,16 @@ This program generates the static HTML pages from the CSV database and is writte
 These are the static HTML pages of the bench website. GitHub provides a nice and simple way to host web pages from a Git repository.
 
 ## Strategies
+There are many possible strategies with respect to the installation order of the packages. The installation order is important because OPAM installs different dependencies in different contexts.
+
+We would like to optimize the installation order to reduce the total execution time of the bench, by always installing and testing the dependencies first, so that no packages are compiled twice. Unfortunately this is not possible. Here is a simple counter example. With the following list of packages:
+* `A.1.0.0`
+* `A.2.0.0`
+* `B.1.0.0` depending on `A` (any versions)
+* `C.1.0.0` depending on `A.1.0.0` and `B`
+* `C.2.0.0` depending on `A.2.0.0` and `B`
+we must compile `B` twice (once with `A.1.0.0` and once with `A.2.0.0`) to test both `C.1.0.0` and `C.2.0.0`. 
+
 ### Clean
 ### Tree
 
