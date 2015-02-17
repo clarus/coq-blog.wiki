@@ -10,7 +10,7 @@ We check:
 * that packages are well-formed, using our [lint](https://github.com/coq-bench/run/blob/master/lint.rb) checker
 * the installation of dependencies (with a timeout of 5 minutes)
 * the installation of the package (with a timeout of 30 minutes)
-* the removing of the package (by comparing the files before installation and after removing)
+* the removing of the package (by comparing the list of files before installation and after removing)
 
 We record the duration of each operation and compute the installation size.
 
