@@ -23,21 +23,19 @@ The bench system is hosted on GitHub in the organization [coq-bench](https://git
 * [make-html](https://github.com/coq-bench/make-html): generate the web pages
 * [coq-bench.github.io](https://github.com/coq-bench/coq-bench.github.io): the website itself
 
-### Run
-[coq-bench/run](https://github.com/coq-bench/run)
+### [run](https://github.com/coq-bench/run)
+This program runs the benchmarks and is written in Ruby. The entry-point is [long_run.rb](https://github.com/coq-bench/run/blob/master/long_run.rb). For each bench a clean [Docker](https://www.docker.com/) image is generated from the parametrized [Dockerfile.erb](https://github.com/coq-bench/run/blob/master/Dockerfile.erb). Then OCaml, OPAM and Coq are installed, and each package is tested. The packages can be from the stable repository or both the stable and unstable repositories. The results are then saved into the database.
 
-This is the program which runs the benchmarks. It is written in Ruby. The entry-point is [long_run.rb](https://github.com/coq-bench/run/blob/master/long_run.rb). For each bench a clean [Docker](https://www.docker.com/) image is generated from the parametrized [Dockerfile.erb](https://github.com/coq-bench/run/blob/master/Dockerfile.erb). Then OCaml, OPAM and Coq are installed, and each package is tested. The packages can be from the stable repository or both the stable and unstable repositories. The results are then saved into the database.
+### [database](https://github.com/coq-bench/database)
+The database is in the [CSV](http://en.wikipedia.org/wiki/Comma-separated_values) format. There is one file per bench and one row per package. The first row gives a legend of the different columns.
 
-### Database
-[coq-bench/database](https://github.com/coq-bench/database)
+### [make-html](https://github.com/coq-bench/make-html)
+This program generates the static HTML pages from the CSV database and is written in Ruby. For example, to generate the pages of the `clean` results:
 
-The database is in the CSV standard format. There is one file per bench and one row per package. The first row gives a legend of the different columns.
+    ruby make_html.rb ../database/clean html/clean
 
-### Make HTML
-[coq-bench/make-html](https://github.com/coq-bench/make-html)
-
-### coq-bench.github.io
-[coq-bench/coq-bench.github.io](https://github.com/coq-bench/coq-bench.github.io)
+### [coq-bench.github.io](https://github.com/coq-bench/coq-bench.github.io)
+These are the static HTML pages of the bench website. GitHub provides a nice and simple way to host web pages from a Git repository.
 
 ## Strategies
 ### Clean
