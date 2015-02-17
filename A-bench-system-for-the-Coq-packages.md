@@ -49,7 +49,7 @@ We would like to optimize the installation order to reduce the total execution t
 
 we must compile `B` twice (once with `A.1.0.0` and once with `A.2.0.0`) to test both `C.1.0.0` and `C.2.0.0`.
 
-We provide two strategies.
+We provide the two following strategies.
 
 ### Clean
 This is the simplest strategy. We install each package in a fresh environment. This is the most robust and reproducible strategy. But this is not really optimal for packages with big dependencies because they are always reinstalled from scratch.
