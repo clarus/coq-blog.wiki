@@ -23,6 +23,15 @@ The bench system is hosted on GitHub in the organization [coq-bench](https://git
 * [make-html](https://github.com/coq-bench/make-html): generate the web pages
 * [coq-bench.github.io](https://github.com/coq-bench/coq-bench.github.io): the website itself
 
+### Run
+### Database
+### Make HTML
+### coq-bench.github.io
+
+## Strategies
+### Clean
+### Tree
+
 ## Related work
 * [OPAM Weather Service](http://ows.irill.org/)
 * [OPAM Bulk](http://www.recoil.org/~avsm/opam-bulk/)
