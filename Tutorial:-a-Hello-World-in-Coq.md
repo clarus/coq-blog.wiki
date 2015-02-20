@@ -1,3 +1,9 @@
 We will present the classic [Hello World](http://en.wikipedia.org/wiki/%22Hello,_world!%22_program) program in [Coq](https://coq.inria.fr/), and explain how to compile and run it. We will also introduce how we can specify and prove interactive programs in Coq with ease.
 
-The Hello World program exists in almost every languages, including [in White Space](http://en.wikipedia.org/wiki/List_of_Hello_world_program_examples#W). In Coq this is more complicated because the language is purely functional. This means that no effects can be done, in particular no inputs-outputs. This constraint is there to preserve the logical consistency of the system. However, we can encode inputs-outputs using by defining a [monad](http://en.wikipedia.org/wiki/Monad_%28functional_programming%29). This way was popularized by [Haskell](http://en.wikipedia.org/wiki/Haskell_%28programming_language%29).
+The Hello World program exists in almost every languages, including [in White Space](http://en.wikipedia.org/wiki/List_of_Hello_world_program_examples#W). In Coq this is more complicated because the language is purely functional. This means that no effects can be done, in particular no inputs-outputs. This constraint is there to preserve the logical consistency of the system. However, we can encode inputs-outputs using by defining a [monad](http://en.wikipedia.org/wiki/Monad_%28functional_programming%29). This way was popularized by the [Haskell](http://en.wikipedia.org/wiki/Haskell_%28programming_language%29) programming language.
+
+## Hello World
+Using [OPAM for Coq](http://coq-blog.clarus.me/use-opam-for-coq.html), install the package [io-effects:unix](https://github.com/clarus/io-effects-unix):
+
+    opam repo add coq-stable https://github.com/coq/repo-stable.git
+    opam install coq:io-effects:unix:ocaml
