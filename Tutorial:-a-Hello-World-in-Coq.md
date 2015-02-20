@@ -36,7 +36,7 @@ to extract an [OCaml](https://ocaml.org/) file `main.ml`. We compile and run thi
 
 This should display `Hello world!` on the terminal.
 
-## Specification
+### Specification
 The specification of this program is very simple: *the program only prints "Hello world!" and quits*. In this case, the specification is as long as the program itself. The simplest way to write this specification is to describe an environment of the program which reacts to a single event: the printing of the message "Hello world!" on the terminal. This environment is also a program:
 
     (** The Hello World program only says hello. *)
@@ -60,8 +60,13 @@ This program asks you your name and replies with your name:
       | Some name => Unix.log (LString.s "Hello " ++ name ++ LString.s "!")
       end.
 
-You can run this program as before. We see here how to compose impure computations in sequence with the `do!` and `let!` keywords:
+We see here how to compose impure computations in sequence with the `do!` and `let!` keywords:
 
     let! x := e1 in e2
 
 executes `e1`, assigns the result to `x` and then executes `e2`. The `do!` is a syntactic sugar for a `let!` with an empty variable name. We use the `Unix.read_line` function which asks for a new line on the standard input. If the `read_line` operation failed we returns the pure value `tt` using `ret tt`, else we print the user name on the terminal.
+
+You can run this program as before by compilation to OCaml.
+
+### Specification
+...
