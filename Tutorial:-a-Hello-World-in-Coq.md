@@ -6,4 +6,20 @@ The Hello World program exists in almost every languages, including [in White Sp
 Using [OPAM for Coq](http://coq-blog.clarus.me/use-opam-for-coq.html), install the package [io-effects:unix](https://github.com/clarus/io-effects-unix):
 
     opam repo add coq-stable https://github.com/coq/repo-stable.git
-    opam install coq:io-effects:unix:ocaml
+    opam install coq:io-effects:unix
+
+You can now write the Hello World:
+
+    Require Import Coq.Lists.List.
+    Require Import IoEffects.All.
+    Require Import IoEffectsUnix.All.
+    Require Import ListString.All.
+
+    Import ListNotations.
+    Import C.Notations.
+
+    (** The classic Hello World program. *)
+    Definition hello_world : C.t Unix.effects unit :=
+      Unix.log (LString.s "Hello world!").
+
+We require some dependencies and write the `hello_world` function calling the `Unix.log` function. The return type is `C.t Unix.effects unit`, which means this is a *impure* computation with *Unix* effects and returning a value of type `unit`.
