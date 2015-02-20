@@ -1,4 +1,4 @@
-We will present the classic [Hello World](http://en.wikipedia.org/wiki/%22Hello,_world!%22_program) program in [Coq](https://coq.inria.fr/), and explain how to compile and run it. We will also introduce how we can specify and prove interactive programs in Coq with ease.
+We will present the classic [Hello World](http://en.wikipedia.org/wiki/%22Hello,_world!%22_program) program in [Coq](https://coq.inria.fr/), and explain how to compile and run it. Then we will introduce the way you can specify and prove interactive programs in Coq.
 
 The Hello World program exists in almost every languages, including [in White Space](http://en.wikipedia.org/wiki/List_of_Hello_world_program_examples#W). In Coq this is more complicated because the language is purely functional. This means that no effects can be done, in particular no inputs-outputs. This constraint is there to preserve the logical consistency of the system. However, we can encode inputs-outputs using by defining a [monad](http://en.wikipedia.org/wiki/Monad_%28functional_programming%29). This way was popularized by the [Haskell](http://en.wikipedia.org/wiki/Haskell_%28programming_language%29) programming language.
 
@@ -8,7 +8,7 @@ Using [OPAM for Coq](http://coq-blog.clarus.me/use-opam-for-coq.html), install t
     opam repo add coq-stable https://github.com/coq/repo-stable.git
     opam install coq:io-effects:unix
 
-You can now write the Hello World:
+You can now write the *Hello World*:
 
     Require Import Coq.Lists.List.
     Require Import IoEffects.All.
@@ -35,3 +35,27 @@ to extract an [OCaml](https://ocaml.org/) file `main.ml`. We compile and run thi
     ./main.native
 
 This should display `Hello world!` on the terminal.
+
+## Specification
+The specification of this program is very simple: *the program only prints "Hello world!" and quits*. In this case, the specification is as long as the program itself. The simplest way to write this specification is to describe an environment of the program which reacts to a single event: the printing of the message "Hello world!" on the terminal. This environment is also a program:
+
+    (** The Hello World program only says hello. *)
+    Definition hello_world_ok : Run.t hello_world tt.
+      apply (Run.log_ok (LString.s "Hello world!")).
+    Defined.
+
+The specification `hello_world_ok` is of type `Run.t hello_world tt`: this is a run of the program `hello_world` returning the result `tt`. We apply the function `Run.log_ok` of the effects library which exactly describes such an environment.
+
+This specification needs *no* proofs because it is valid *by construction*. We do not need any SMT solver, model checker or manual proof. The specification is valid because it types. Of course this example is very simple, so we will see a slightly more complex one.
+
+## What is your name?
+This program asks you your name and replies with your name:
+
+    (** Ask for the user name and answer hello. *)
+    Definition your_name : C.t Unix.effects unit :=
+      do! Unix.log (LString.s "What is your name?") in
+      let! name := Unix.read_line in (* Ask the name. *)
+      match name with
+      | None => ret tt (* In case of error do nothing. *)
+      | Some name => Unix.log (LString.s "Hello " ++ name ++ LString.s "!")
+      end.
