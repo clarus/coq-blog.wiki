@@ -82,3 +82,26 @@ For the first case:
       apply (Run.Let (Run.read_line_ok name)).
       apply (Run.log_ok _).
     Defined.
+
+The specification is parametrized by a `name` which could be any strings. The environment does exactly three steps:
+
+* display something on the terminal (the underscore `_` means any value)
+* answer `name` to the event `read_line`
+* display something on the terminal
+
+The `Run.Let` command composes two steps. For a failing standard input:
+
+    (** The `your_name` program does nothing more in case of error on stdin. *)
+    Definition your_name_error : Run.t your_name tt.
+      apply (Run.Let (Run.log_ok _)).
+      apply (Run.Let Run.read_line_error).
+      apply Run.Ret.
+    Defined.
+
+we give three steps:
+
+* display something on the terminal
+* answer by an error to the event `read_line`
+* terminate (the command `Run.Ret`)
+
+Again, we do not need to prove anything because the specifications are correct by construction.
