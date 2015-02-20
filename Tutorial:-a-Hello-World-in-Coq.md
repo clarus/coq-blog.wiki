@@ -24,7 +24,7 @@ You can now write the Hello World:
 
 We require some dependencies and write the `hello_world` function calling the `Unix.log` function. The return type is `C.t Unix.effects unit`, which means this is a *impure* computation with *Unix* effects and returning a value of type `unit`.
 
-To compile it we add:
+To compile the Hello World function we add:
 
     Definition main := Extraction.Lwt.run (Extraction.eval hello_world).
     Extraction "main" main.
