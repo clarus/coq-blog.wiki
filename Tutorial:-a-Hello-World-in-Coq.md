@@ -59,3 +59,9 @@ This program asks you your name and replies with your name:
       | None => ret tt (* In case of error do nothing. *)
       | Some name => Unix.log (LString.s "Hello " ++ name ++ LString.s "!")
       end.
+
+You can run this program as before. We see here how to compose impure computations in sequence with the `do!` and `let!` keywords:
+
+    let! x := e1 in e2
+
+executes `e1`, assigns the result to `x` and then executes `e2`. The `do!` is a syntactic sugar for a `let!` with an empty variable name. We use the `Unix.read_line` function which asks for a new line on the standard input. If the `read_line` operation failed we returns the pure value `tt` using `ret tt`, else we print the user name on the terminal.
