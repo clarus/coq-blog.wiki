@@ -23,3 +23,15 @@ You can now write the Hello World:
       Unix.log (LString.s "Hello world!").
 
 We require some dependencies and write the `hello_world` function calling the `Unix.log` function. The return type is `C.t Unix.effects unit`, which means this is a *impure* computation with *Unix* effects and returning a value of type `unit`.
+
+To compile it we add:
+
+    Definition main := Extraction.Lwt.run (Extraction.eval hello_world).
+    Extraction "main" main.
+
+to extract an [OCaml](https://ocaml.org/) file `main.ml`. We compile and run this file:
+
+    ocamlbuild main.native -use-ocamlfind -package io-effects-unix
+    ./main.native
+
+This should display `Hello world!` on the terminal.
