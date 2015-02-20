@@ -105,3 +105,5 @@ we give three steps:
 * terminate (the command `Run.Ret`)
 
 Again, we do not need to prove anything because the specifications are correct by construction.
+
+Next time we will continue with more tutorials, to help you build and certify realistic interactive applications in Coq.
