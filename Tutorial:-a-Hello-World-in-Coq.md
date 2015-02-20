@@ -69,4 +69,16 @@ executes `e1`, assigns the result to `x` and then executes `e2`. The `do!` is a 
 You can run this program as before by compilation to OCaml.
 
 ### Specification
-...
+We have two [use cases](http://en.wikipedia.org/wiki/Use_case) of the `your_name` program:
+
+* when the user enters a name,
+* when the standard input returns an error.
+
+For the first case:
+
+    (** The `your_name` program answers something when you give your name. *)
+    Definition your_name_ok (name : LString.t) : Run.t your_name tt.
+      apply (Run.Let (Run.log_ok _)).
+      apply (Run.Let (Run.read_line_ok name)).
+      apply (Run.log_ok _).
+    Defined.
